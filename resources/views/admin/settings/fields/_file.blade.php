@@ -1,0 +1,28 @@
+<div class="form-group {{ $errors->has($field['name']) ? ' has-error' : '' }}">
+
+   <label for="{{ $field['name'] }}">{{ $field['label'] }}</label>
+    <input type="{{ $field['type'] }}"
+           name="{{ $field['name'] }}"
+            value="{{ old($field['name'], setting($field['name'])) }}"
+           class="form-control {{ Arr::get( $field, 'class') }}"
+           @if( $styleAttr = Arr::get($field, 'style')) style="{{ $styleAttr }}" @endif
+           id="{{ $field['name'] }}"
+           placeholder="{{ $field['label'] }}">
+  
+
+    @if( $filePath = setting($field['name']))
+        <label class="text-danger" style="float:right; font-size: 0.8rem">
+            <input type="checkbox" value="1" name="remove_file_{{$field['name']}}">
+            {{ Arr::get($field, 'remove_label', 'Remove') }}
+        </label>
+        @php $fileUrl = Storage::disk(Arr::get($field, 'disk', 'public'))->url($filePath) @endphp
+        @if(in_array(pathinfo($filePath, PATHINFO_EXTENSION), ["gif", "jpg", "jpeg", "png", "tiff", "tif"]))
+            <a href="{{ $fileUrl }}" target="_blank">
+                <img src="{{ $fileUrl }}" alt="{{ $field['name'] }}" class="{{ Arr::get( $field, 'preview_class') }}" style="{{ Arr::get($field, 'preview_style') }}"/>
+            </a>
+        @else
+            <a target="_blank" class="btn btn-light btn-sm" href="{{ $fileUrl }}">View {{ $field['label'] }}</a>
+        @endif
+    @endif
+
+
